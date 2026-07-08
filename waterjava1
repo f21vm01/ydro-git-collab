@@ -1,0 +1,54 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class WaterLevel {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Double> levelList = new ArrayList<>();
+        double warningLine = 25.0;
+
+        System.out.print("请输入当日观测水位次数：");
+        int count = sc.nextInt();
+
+        // 循环录入水位数据
+        for (int i = 1; i <= count; i++) {
+            System.out.print("请输入第" + i + "次水位(m)：");
+            double level = sc.nextDouble();
+            levelList.add(level);
+        }
+        sc.close();
+
+        // 计算最高、最低、总和、平均值
+        double max = levelList.get(0);
+        double min = levelList.get(0);
+        double sum = 0.0;
+        for (double val : levelList) {
+            if (val > max) max = val;
+            if (val < min) min = val;
+            sum += val;
+        }
+        double avg = sum / count;
+
+        // 输出统计结果
+        System.out.println("==========水位统计结果==========");
+        System.out.printf("当日平均水位：%.2f m%n", avg);
+        System.out.printf("当日最高水位：%.2f m%n", max);
+        System.out.printf("当日最低水位：%.2f m%n", min);
+        System.out.println("警戒线标准：25.0 m");
+
+        // 告警判断：任意一次水位超警戒线则告警
+        boolean isAlarm = false;
+        for (double val : levelList) {
+            if (val > warningLine) {
+                isAlarm = true;
+                break;
+            }
+        }
+        if (isAlarm) {
+            System.out.println("【告警】存在水位超过警戒线，请注意防汛！");
+        } else {
+            System.out.println("【正常】所有水位均未超过警戒线");
+        }
+    }
+}
